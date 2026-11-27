@@ -1,0 +1,1589 @@
+
+/* ========================================
+   GENERAL
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    background-color: #0D0D0F;
+    color: white;
+    font-family: "Inter", sans-serif;
+}
+
+.oculto {
+    display: none !important;
+}
+
+
+/* ========================================
+   HEADER Y NAVEGACIÓN
+======================================== */
+
+.encabezado {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 28px 60px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.logo h1 {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    margin: 0;
+    font-size: 25px;
+    line-height: 1;
+}
+
+.movie {
+    color: white;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.explorer {
+    color: #A855F7;
+    font-size: 20px;
+    font-weight: 300;
+}
+
+.navegacion-principal {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+}
+
+.navegacion-principal button {
+    padding: 10px 18px;
+    border: 1px solid #493653;
+    border-radius: 10px;
+    background: #211b2b;
+    color: #e6d8f2;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.navegacion-principal button:hover {
+    background: #352641;
+    border-color: #a879d8;
+    color: #fff;
+}
+
+.navegacion-principal button:active {
+    transform: scale(0.97);
+}
+
+.boton-perfil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-left: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.35);
+    color: white;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    flex-shrink: 0;
+}
+
+.boton-perfil svg {
+    width: 19px;
+    height: 19px;
+}
+
+#boton-perfil {
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+
+/* ========================================
+   HERO
+======================================== */
+
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 650px;
+    padding: 120px 60px 80px;
+    overflow: hidden;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(13, 13, 15, 0.98) 0%,
+            rgba(13, 13, 15, 0.8) 40%,
+            rgba(13, 13, 15, 0.25) 100%
+        ),
+        linear-gradient(
+            0deg,
+            #0D0D0F 0%,
+            transparent 30%
+        );
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background-image: var(--hero-fondo);
+    background-size: cover;
+    background-position: center;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(13, 13, 15, 0.95),
+            rgba(13, 13, 15, 0.45)
+        );
+}
+
+.hero-contenido {
+    width: 550px;
+    max-width: 100%;
+}
+
+.hero-etiqueta {
+    margin: 0 0 16px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    margin: 0 0 20px;
+    font-size: 58px;
+    line-height: 1.05;
+    font-weight: 700;
+}
+
+.hero-descripcion {
+    max-width: 520px;
+    margin: 0 0 18px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.hero-datos {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+}
+
+.hero-boton {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: white;
+    color: #111113;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.hero-boton:hover {
+    opacity: 0.85;
+}
+
+
+/* ========================================
+   EXPLORAR
+======================================== */
+
+.explorar {
+    padding: 70px 60px 80px;
+}
+
+.titulo-seccion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.seccion-etiqueta {
+    margin: 0 0 8px;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.titulo-seccion h2 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   BUSCADOR
+======================================== */
+
+.buscador {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-width: 700px;
+    height: 48px;
+    margin: 0 auto 18px;
+    padding: 0 6px 0 16px;
+    background-color: #18181b;
+    border: 1px solid #2b2b30;
+    border-radius: 10px;
+}
+
+.buscador > svg {
+    width: 19px;
+    height: 19px;
+    color: rgba(255, 255, 255, 0.55);
+    flex-shrink: 0;
+}
+
+.buscador input {
+    flex: 1;
+    height: 100%;
+    padding: 0 12px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+}
+
+.buscador input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+#boton-buscar {
+    height: 38px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 7px;
+    background-color: white;
+    color: #111113;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+
+/* ========================================
+   FILTROS
+======================================== */
+
+.filtros {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 35px;
+}
+
+.filtros select,
+#boton-limpiar-filtros {
+    height: 40px;
+    padding: 0 14px;
+    border: 1px solid #2b2b30;
+    border-radius: 8px;
+    background-color: #18181b;
+    color: rgba(255, 255, 255, 0.75);
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+#boton-limpiar-filtros:hover,
+.filtros select:hover {
+    background-color: #232327;
+}
+
+
+/* ========================================
+   GRILLA Y TARJETAS DE PELÍCULAS
+======================================== */
+
+#peliculas {
+    display: grid;
+    grid-template-columns: repeat(5, 180px);
+    justify-content: center;
+    gap: 40px 24px;
+    min-height: 600px;
+}
+
+.tarjeta {
+    width: 180px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-5px);
+}
+
+.poster {
+    position: relative;
+    width: 180px;
+    height: 270px;
+    overflow: hidden;
+    border-radius: 10px;
+    background-color: #1a1a1d;
+}
+
+.poster img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+}
+
+.tarjeta:hover .poster img {
+    transform: scale(1.03);
+}
+
+.poster::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 60%;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.95),
+        rgba(0, 0, 0, 0)
+    );
+    pointer-events: none;
+}
+
+
+/* ========================================
+   FAVORITOS
+======================================== */
+
+.favorito {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+}
+
+.favorito svg {
+    width: 18px;
+    height: 18px;
+    color: #17171a;
+}
+
+.favorito.activo svg {
+    color: #e63946;
+    fill: #e63946;
+}
+
+
+/* ========================================
+   INFORMACIÓN DE PELÍCULAS
+======================================== */
+
+.info-pelicula {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    z-index: 2;
+}
+
+.valoracion {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0 0 5px;
+    font-size: 12px;
+}
+
+.valoracion svg {
+    width: 14px;
+    height: 14px;
+    color: #F5B942;
+    fill: #F5B942;
+}
+
+.info-pelicula h3 {
+    overflow: hidden;
+    margin: 0 0 5px;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.datos {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+}
+
+.sin-resultados {
+    grid-column: 1 / -1;
+    padding: 100px 20px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 14px;
+    text-align: center;
+}
+
+
+/* ========================================
+   PAGINACIÓN
+======================================== */
+
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 55px 0 20px;
+}
+
+.paginacion button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #2b2b30;
+    border-radius: 8px;
+    background-color: #18181b;
+    color: white;
+    cursor: pointer;
+}
+
+.paginacion button:hover {
+    background-color: #252529;
+}
+
+.paginacion svg {
+    width: 18px;
+    height: 18px;
+}
+
+#numero-pagina {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+}
+
+
+/* ========================================
+   DETALLE DE PELÍCULA
+======================================== */
+
+.detalle-oculto {
+    display: none;
+}
+
+#detalle-pelicula:not(.detalle-oculto) {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    overflow-y: auto;
+    background-color: rgba(0, 0, 0, 0.82);
+}
+
+.detalle-contenido {
+    position: relative;
+    display: flex;
+    gap: 30px;
+    width: 820px;
+    max-width: 100%;
+    max-height: 90vh;
+    padding: 30px;
+    overflow-y: auto;
+    background-color: #18181b;
+    border: 1px solid #2b2b30;
+    border-radius: 16px;
+}
+
+#detalle-poster {
+    width: 250px;
+    height: 375px;
+    object-fit: cover;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.detalle-info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.detalle-info h2 {
+    margin: 5px 0 10px;
+    font-size: 30px;
+}
+
+#detalle-datos {
+    margin: 0 0 20px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 14px;
+}
+
+#detalle-sinopsis {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.detalle-valoracion {
+    margin: 0;
+    color: #F5B942;
+    font-size: 14px;
+}
+
+.cerrar-detalle {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    cursor: pointer;
+}
+
+
+/* ========================================
+   VALORACIÓN PERSONAL
+======================================== */
+
+.valoracion-personal {
+    margin: 5px 0 20px;
+}
+
+.valoracion-personal p {
+    margin: 0 0 7px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+}
+
+.estrellas {
+    display: flex;
+    gap: 3px;
+}
+
+.estrellas button {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.25);
+    font-size: 25px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.estrellas button:hover,
+.estrellas button.seleccionada {
+    color: #F5B942;
+}
+
+
+/* ========================================
+   BOTÓN FAVORITO EN DETALLE
+======================================== */
+
+.detalle-favorito {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    padding: 11px 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: white;
+    color: #111113;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.detalle-favorito svg {
+    width: 17px;
+    height: 17px;
+}
+
+
+/* ========================================
+   MENSAJES
+======================================== */
+
+.mensaje-favorito {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    z-index: 5000;
+    padding: 12px 22px;
+    transform: translateX(-50%);
+    border-radius: 8px;
+    color: white;
+    font-size: 14px;
+}
+
+.mensaje-agregado {
+    background-color: #2E8B57;
+}
+
+.mensaje-eliminado {
+    background-color: #D64545;
+}
+
+
+/* ========================================
+   PANEL DE PERFIL
+======================================== */
+
+.fondo-perfil {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.fondo-perfil.oculto {
+    display: none;
+}
+
+.panel-perfil {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 3001;
+    width: 380px;
+    height: 100vh;
+    padding: 35px 28px;
+    overflow-y: auto;
+    transform: translateX(100%);
+    background-color: #18181b;
+    border-left: 1px solid #2b2b30;
+    transition: transform 0.3s ease;
+}
+
+.panel-perfil.abierto {
+    transform: translateX(0);
+}
+
+.cerrar-perfil {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: white;
+    cursor: pointer;
+}
+
+.cerrar-perfil:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+
+/* ========================================
+   CABECERA DEL PERFIL
+======================================== */
+
+.perfil-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #2b2b30;
+}
+
+.avatar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: white;
+    color: #111113;
+    font-size: 18px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.perfil-cabecera h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+}
+
+.perfil-cabecera p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 12px;
+}
+
+
+/* ========================================
+   OPCIONES DEL PERFIL
+======================================== */
+
+.perfil-opciones {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 25px 0;
+    border-bottom: 1px solid #2b2b30;
+}
+
+.opcion-perfil {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.75);
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.opcion-perfil:hover {
+    background-color: rgba(168, 85, 247, 0.1);
+    color: white;
+}
+
+.opcion-perfil svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   CONTENIDO DEL PERFIL
+======================================== */
+
+.perfil-contenido {
+    padding-top: 25px;
+}
+
+.perfil-contenido h3 {
+    margin: 0 0 18px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.perfil-vacio {
+    padding: 18px;
+    border: 1px solid #2b2b30;
+    border-radius: 10px;
+    background-color: #202024;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* ========================================
+   PELÍCULAS EN EL PERFIL
+======================================== */
+
+.pelicula-perfil {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #2b2b30;
+    border-radius: 10px;
+    background-color: #202024;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.pelicula-perfil:hover {
+    background-color: #29242f;
+    border-color: #65418A;
+}
+
+.pelicula-perfil img {
+    width: 58px;
+    height: 82px;
+    border-radius: 6px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.pelicula-perfil p {
+    margin: 0;
+    color: white;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.pelicula-perfil .pelicula-subtitulo {
+    display: block;
+    margin-top: 5px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+
+/* ========================================
+   LISTAS DEL PERFIL
+======================================== */
+
+.lista-perfil {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 1px solid #393044;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #292039, #202024);
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.lista-perfil:hover {
+    transform: translateY(-2px);
+    border-color: #A855F7;
+}
+
+.lista-perfil-icono {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background-color: rgba(168, 85, 247, 0.16);
+    color: #C084FC;
+    flex-shrink: 0;
+}
+
+.lista-perfil-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.lista-perfil-info h4 {
+    overflow-wrap: anywhere;
+    margin: 0 0 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.lista-perfil-info p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 12px;
+}
+
+.lista-perfil > svg {
+    width: 18px;
+    height: 18px;
+    color: rgba(255, 255, 255, 0.5);
+    flex-shrink: 0;
+}
+
+
+/* ========================================
+   BOTÓN CREAR LISTA
+======================================== */
+
+.boton-crear-lista {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border: 1px dashed #65418A;
+    border-radius: 10px;
+    background-color: rgba(168, 85, 247, 0.07);
+    color: #D8B4FE;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.boton-crear-lista:hover {
+    background-color: rgba(168, 85, 247, 0.15);
+}
+
+
+/* ========================================
+   ACCIONES DE MIS LISTAS
+======================================== */
+
+#contenido-perfil button {
+    padding: 11px 16px;
+    border: 1px solid #554268;
+    border-radius: 9px;
+    background: #292132;
+    color: #e9dcf5;
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#contenido-perfil button:hover {
+    background: #3a2b49;
+    border-color: #a879d8;
+}
+
+#contenido-perfil button:active {
+    transform: scale(0.98);
+}
+
+#contenido-perfil button:last-child {
+    border-color: #633d49;
+    background: #291b24;
+    color: #e9a6ad;
+}
+
+#contenido-perfil button:last-child:hover {
+    border-color: #a85c70;
+    background: #40232f;
+}
+
+
+/* ========================================
+   PANTALLA DE ACCESO
+======================================== */
+
+.pantalla-acceso {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: #0D0D0F;
+}
+
+.pantalla-acceso.oculto {
+    display: none;
+}
+
+.acceso-caja {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px;
+    border: 1px solid #303036;
+    border-radius: 18px;
+    background: #18181b;
+    color: white;
+    text-align: center;
+}
+
+.acceso-logo {
+    width: 110px;
+    height: auto;
+    margin-bottom: 25px;
+}
+
+.acceso-caja h1 {
+    margin-bottom: 10px;
+    font-size: 25px;
+}
+
+.acceso-caja > p {
+    margin-bottom: 25px;
+    color: #999;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.campo-acceso {
+    margin-bottom: 17px;
+    text-align: left;
+}
+
+.campo-acceso.oculto {
+    display: none;
+}
+
+.campo-acceso label {
+    display: block;
+    margin-bottom: 7px;
+    color: #ddd;
+    font-size: 13px;
+}
+
+.campo-acceso input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #393942;
+    border-radius: 8px;
+    background: #101012;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.campo-acceso input:focus {
+    outline: none;
+    border-color: #A855F7;
+}
+
+#boton-acceso {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 8px;
+    background: #A855F7;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#boton-acceso:hover {
+    background: #9333EA;
+}
+
+#cambiar-acceso,
+#continuar-sin-cuenta {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    border: none;
+    background: none;
+    color: #c084fc;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+#continuar-sin-cuenta {
+    color: #999;
+}
+
+#mensaje-acceso {
+    min-height: 18px;
+    color: #fca5a5;
+    font-size: 13px;
+}
+
+
+/* ========================================
+   MODAL CREAR / EDITAR LISTA
+======================================== */
+
+#modal-crear-lista {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 99999 !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(7px);
+}
+
+#modal-crear-lista.oculto {
+    display: none !important;
+}
+
+#modal-crear-lista > div {
+    width: 100%;
+    max-width: 440px;
+    padding: 30px;
+    border: 1px solid #49345f;
+    border-radius: 18px;
+    background: #17151d;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.65);
+    color: #fff;
+}
+
+#modal-crear-lista h2 {
+    margin: 0 0 10px;
+    color: #fff;
+    font-size: 23px;
+}
+
+#modal-crear-lista .modal-lista-descripcion {
+    margin-bottom: 24px;
+    color: #aaa2b5;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#modal-crear-lista label {
+    display: block;
+    margin: 16px 0 8px;
+    color: #e5d9f2;
+    font-size: 13px;
+}
+
+#modal-crear-lista input,
+#modal-crear-lista select {
+    width: 100%;
+    padding: 14px 15px;
+    margin-bottom: 10px;
+    border: 1px solid #443650;
+    border-radius: 10px;
+    outline: none;
+    background: #211b2b;
+    color: #f5efff;
+    font-size: 14px;
+    font-family: inherit;
+}
+
+#modal-crear-lista input:focus,
+#modal-crear-lista select:focus {
+    border-color: #a879d8;
+    box-shadow: 0 0 0 3px rgba(168, 121, 216, 0.12);
+}
+
+#modal-crear-lista button {
+    min-height: 42px;
+    padding: 11px 19px;
+    border: 1px solid #554064;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#modal-crear-lista #confirmar-crear-lista {
+    border-color: #a879d8;
+    background: linear-gradient(135deg, #9563c4, #7745a6);
+    color: white;
+}
+
+#modal-crear-lista #confirmar-crear-lista:hover {
+    filter: brightness(1.12);
+}
+
+#modal-crear-lista #cancelar-crear-lista,
+#modal-crear-lista #cerrar-modal-lista {
+    border-color: #493b55;
+    background: #292331;
+    color: #d8cbe4;
+}
+
+#modal-crear-lista #cancelar-crear-lista:hover,
+#modal-crear-lista #cerrar-modal-lista:hover {
+    background: #382b45;
+}
+
+#modal-crear-lista button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+/* ========================================
+   LISTAS PÚBLICAS
+======================================== */
+
+#vista-listas-publicas {
+    display: block;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 140px 5% 45px;
+    box-sizing: border-box;
+}
+
+#vista-listas-publicas.oculto {
+    display: none !important;
+}
+
+#vista-listas-publicas h1,
+#vista-listas-publicas h2 {
+    margin-top: 15px;
+    color: #fff;
+}
+
+#catalogo-listas-publicas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 22px;
+    margin-top: 32px;
+}
+
+.tarjeta-lista-publica {
+    min-width: 0;
+    min-height: 155px;
+    padding: 24px;
+    border: 1px solid #3c304c;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #211b2d, #17141e);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.tarjeta-lista-publica:hover {
+    transform: translateY(-4px);
+    border-color: #a879d8;
+    background: linear-gradient(145deg, #2b203b, #1b1724);
+    box-shadow: 0 10px 28px rgba(139, 92, 246, 0.12);
+}
+
+.etiqueta-lista-publica {
+    margin-bottom: 18px;
+    color: #b88be6;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.tarjeta-lista-publica h3 {
+    margin: 0 0 7px;
+    color: #fff;
+    font-size: 20px;
+}
+
+.creador-lista {
+    margin: 0;
+    color: #aaa0b5;
+    font-size: 13px;
+}
+
+.info-lista-publica {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #382d43;
+    color: #c9b6dc;
+    font-size: 12px;
+}
+
+.ver-lista-texto {
+    color: #bd91ec;
+    font-weight: 600;
+}
+
+
+/* ========================================
+   DETALLE DE LISTA PÚBLICA Y COMENTARIOS
+======================================== */
+
+#modal-detalle-lista {
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    overflow-y: auto;
+    background: rgba(8, 6, 12, 0.82);
+    backdrop-filter: blur(8px);
+}
+
+#modal-detalle-lista.oculto {
+    display: none !important;
+}
+
+.contenido-detalle-lista {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    width: 100%;
+    max-width: 1050px;
+    height: 85vh;
+    max-height: 85vh;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid #49365d;
+    border-radius: 20px;
+    background: #191521;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+    color: #fff;
+}
+
+.detalle-peliculas {
+    min-height: 0;
+    padding: 32px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.detalle-comentarios {
+    min-height: 0;
+    padding: 32px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-left: 1px solid #3b3047;
+    background: #211b2b;
+}
+
+.cerrar-detalle-lista {
+    position: absolute;
+    top: 15px;
+    right: 17px;
+    z-index: 2;
+    width: 35px;
+    height: 35px;
+    border: 1px solid #51415f;
+    border-radius: 50%;
+    background: #30263b;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.detalle-peliculas h2,
+.detalle-comentarios h3 {
+    margin-top: 0;
+    color: white;
+}
+
+.detalle-pelicula-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 17px;
+    padding: 12px;
+    border: 1px solid #382d44;
+    border-radius: 12px;
+    background: #241e2e;
+}
+
+.detalle-pelicula-item img {
+    width: 65px;
+    height: 95px;
+    border-radius: 7px;
+    object-fit: cover;
+}
+
+.detalle-pelicula-item span {
+    color: #eee5f5;
+    font-size: 14px;
+}
+
+.comentario-publico {
+    padding: 13px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    background: #2b2336;
+    color: #e7dced;
+    font-size: 14px;
+}
+
+.formulario-comentario {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.formulario-comentario textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 12px;
+    box-sizing: border-box;
+    resize: vertical;
+    border: 1px solid #51415f;
+    border-radius: 10px;
+    background: #17131e;
+    color: white;
+    font: inherit;
+}
+
+.formulario-comentario button {
+    align-self: flex-end;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 9px;
+    background: #8954bd;
+    color: white;
+    cursor: pointer;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+    #peliculas {
+        grid-template-columns: repeat(4, 180px);
+    }
+}
+
+@media (max-width: 900px) {
+    #peliculas {
+        grid-template-columns: repeat(3, 180px);
+    }
+}
+
+@media (max-width: 700px) {
+    .encabezado {
+        padding: 22px 20px;
+    }
+
+    .hero {
+        min-height: 600px;
+        padding: 110px 25px 60px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .explorar {
+        padding: 55px 20px;
+    }
+
+    #peliculas {
+        grid-template-columns: repeat(2, 180px);
+        gap: 30px 15px;
+    }
+
+    .buscador {
+        max-width: 100%;
+    }
+
+    .panel-perfil {
+        width: 90%;
+        padding: 30px 20px;
+    }
+
+    #detalle-pelicula:not(.detalle-oculto) {
+        padding: 15px;
+    }
+
+    .detalle-contenido {
+        flex-direction: column;
+        width: 350px;
+        padding: 24px;
+    }
+
+    #detalle-poster {
+        width: 180px;
+        height: 270px;
+        margin: 0 auto;
+    }
+
+    #modal-detalle-lista {
+        padding: 12px;
+    }
+
+    .contenido-detalle-lista {
+        grid-template-columns: 1fr;
+        height: auto;
+        max-height: 92vh;
+        overflow-y: auto;
+    }
+
+    .detalle-peliculas,
+    .detalle-comentarios {
+        padding: 25px 20px;
+        overflow: visible;
+    }
+
+    .detalle-comentarios {
+        border-top: 1px solid #3b3047;
+        border-left: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .acceso-caja {
+        padding: 28px 22px;
+    }
+}

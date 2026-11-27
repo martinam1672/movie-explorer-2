@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movie Explorer</title>
+
+    <link rel="stylesheet" href="styles.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- PANTALLA DE ACCESO -->
+
+    <section id="pantalla-acceso" class="pantalla-acceso">
+
+        <div class="acceso-caja">
+
+            <img src="img/logome.png" alt="Movie Explorer" class="acceso-logo">
+
+            <h1 id="titulo-acceso">Bienvenido a Movie Explorer</h1>
+
+            <p id="subtitulo-acceso">
+                Iniciá sesión para acceder a tus listas y películas.
+            </p>
+
+            <form id="formulario-acceso">
+
+                <div id="campo-nombre" class="campo-acceso oculto">
+                    <label for="acceso-nombre">Nombre</label>
+                    <input id="acceso-nombre" type="text" placeholder="Tu nombre">
+                </div>
+
+                <div class="campo-acceso">
+                    <label for="acceso-email">Email</label>
+                    <input id="acceso-email" type="email" placeholder="tu@email.com" required>
+                </div>
+
+                <div class="campo-acceso">
+                    <label for="acceso-password">Contraseña</label>
+                    <input id="acceso-password" type="password" placeholder="Tu contraseña" required>
+                </div>
+
+                <p id="mensaje-acceso"></p>
+
+                <button type="submit" id="boton-acceso">
+                    Iniciar sesión
+                </button>
+
+            </form>
+
+            <button type="button" id="cambiar-acceso">
+                ¿No tenés cuenta? Registrate
+            </button>
+
+            <button type="button" id="continuar-sin-cuenta">
+                Continuar explorando
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- HEADER -->
+
+    <header class="encabezado">
+
+        <div class="logo">
+            <img src="img/logome.png" alt="Logo de Movie Explorer">
+
+            <h1>
+                <span class="movie">Movie</span>
+                <span class="explorer">Explorer</span>
+            </h1>
+        </div>
+
+        <nav class="navegacion-principal">
+
+            <button id="ver-explorar" class="enlace-navegacion activo">
+                Explorar
+            </button>
+
+            <button id="ver-listas-publicas" class="enlace-navegacion">
+                Listas públicas
+            </button>
+
+        </nav>
+
+        <button id="boton-perfil" class="boton-perfil">
+            <i data-lucide="user"></i>
+        </button>
+
+    </header>
+
+
+    <main>
+
+        <!-- VISTA EXPLORAR -->
+
+        <div id="vista-explorar">
+
+            <!-- HERO -->
+
+            <section class="hero">
+
+                <div class="hero-contenido">
+
+                    <p class="hero-etiqueta">DESCUBRÍ ALGO NUEVO</p>
+
+                    <h1 id="hero-titulo">Cargando película...</h1>
+
+                    <p id="hero-descripcion" class="hero-descripcion">
+                        Cargando...
+                    </p>
+
+                    <div class="hero-datos">
+                        <span id="hero-anio"></span>
+                        <span>·</span>
+                        <span id="hero-valoracion"></span>
+                    </div>
+
+                    <button id="hero-boton" class="hero-boton">
+                        Ver película
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- EXPLORAR PELÍCULAS -->
+
+            <section class="explorar">
+
+                <div class="titulo-seccion">
+
+                    <div>
+                        <p class="seccion-etiqueta">EXPLORAR</p>
+                        <h2>Explorá películas</h2>
+                    </div>
+
+                </div>
+
+
+                <!-- BUSCADOR -->
+
+                <div class="buscador">
+
+                    <i data-lucide="search"></i>
+
+                    <input
+                        type="text"
+                        id="input-busqueda"
+                        placeholder="Buscar una película..."
+                    >
+
+                    <button id="boton-buscar">Buscar</button>
+
+                </div>
+
+
+                <!-- FILTROS -->
+
+                <div class="filtros">
+
+                    <select id="filtro-genero">
+                        <option value="">Todos los géneros</option>
+                        <option value="28">Acción</option>
+                        <option value="12">Aventura</option>
+                        <option value="16">Animación</option>
+                        <option value="35">Comedia</option>
+                        <option value="80">Crimen</option>
+                        <option value="99">Documental</option>
+                        <option value="18">Drama</option>
+                        <option value="10751">Familia</option>
+                        <option value="14">Fantasía</option>
+                        <option value="27">Terror</option>
+                        <option value="9648">Misterio</option>
+                        <option value="10749">Romance</option>
+                        <option value="878">Ciencia ficción</option>
+                        <option value="53">Suspenso</option>
+                    </select>
+
+                    <select id="filtro-epoca">
+                        <option value="">Todas las épocas</option>
+                        <option value="2020-2026">2020 – 2026</option>
+                        <option value="2010-2019">2010 – 2019</option>
+                        <option value="2000-2009">2000 – 2009</option>
+                        <option value="1990-1999">1990 – 1999</option>
+                        <option value="1980-1989">1980 – 1989</option>
+                        <option value="1970-1979">1970 – 1979</option>
+                        <option value="before-1970">Antes de 1970</option>
+                    </select>
+
+                    <select id="filtro-orden">
+                        <option value="popularity.desc">Más populares</option>
+                        <option value="vote_average.desc">Mejor valoradas</option>
+                        <option value="primary_release_date.desc">Más recientes</option>
+                        <option value="primary_release_date.asc">Más antiguas</option>
+                    </select>
+
+                    <button id="boton-limpiar-filtros">
+                        Limpiar filtros
+                    </button>
+
+                </div>
+
+
+                <!-- PELÍCULAS -->
+
+                <div id="peliculas"></div>
+
+
+                <!-- PAGINACIÓN -->
+
+                <div class="paginacion">
+
+                    <button id="pagina-anterior">
+                        <i data-lucide="chevron-left"></i>
+                    </button>
+
+                    <span id="numero-pagina">1</span>
+
+                    <button id="pagina-siguiente">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- VISTA LISTAS PÚBLICAS -->
+
+        <section id="vista-listas-publicas" class="vista-listas-publicas oculto">
+
+            <div class="listas-publicas-cabecera">
+
+                <div>
+                    <p class="seccion-etiqueta">COMUNIDAD</p>
+                    <h2>Listas públicas</h2>
+                    <p>
+                        Descubrí colecciones de películas creadas por otros usuarios.
+                    </p>
+                </div>
+
+            </div>
+
+            <div id="catalogo-listas-publicas" class="catalogo-listas-publicas">
+
+                <p class="perfil-vacio">
+                    Cargando listas públicas...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- MODAL DETALLE DE PELÍCULA -->
+
+    <div id="detalle-pelicula" class="detalle-oculto">
+
+        <div class="detalle-contenido">
+
+            <button id="cerrar-detalle" class="cerrar-detalle">
+                <i data-lucide="x"></i>
+            </button>
+
+            <img id="detalle-poster" src="" alt="">
+
+            <div class="detalle-info">
+
+                <p id="detalle-valoracion" class="detalle-valoracion"></p>
+
+                <h2 id="detalle-titulo"></h2>
+
+                <p id="detalle-datos"></p>
+
+                <p id="detalle-sinopsis"></p>
+
+                <div class="valoracion-personal">
+
+                    <p>Tu valoración</p>
+
+                    <div id="estrellas" class="estrellas">
+                        <button data-rating="1">★</button>
+                        <button data-rating="2">★</button>
+                        <button data-rating="3">★</button>
+                        <button data-rating="4">★</button>
+                        <button data-rating="5">★</button>
+                    </div>
+
+                </div>
+
+                <button id="detalle-favorito" class="detalle-favorito">
+                    <i data-lucide="heart"></i>
+                    Agregar a favoritos
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MODAL CREAR LISTA -->
+
+    <div id="modal-crear-lista" class="modal-crear-lista oculto">
+
+        <div class="modal-crear-lista-contenido">
+
+            <button
+                type="button"
+                id="cerrar-modal-lista"
+                class="cerrar-modal-lista"
+                aria-label="Cerrar"
+            >
+                <i data-lucide="x"></i>
+            </button>
+
+            <p class="seccion-etiqueta">MI COLECCIÓN</p>
+
+            <h2>Crear una lista</h2>
+
+            <p class="modal-lista-descripcion">
+                Organizá tus películas en una nueva colección.
+            </p>
+
+            <form id="formulario-crear-lista">
+
+                <label for="nombre-nueva-lista">
+                    Nombre de la lista
+                </label>
+
+                <input
+                    type="text"
+                    id="nombre-nueva-lista"
+                    placeholder="Ej. Películas para ver"
+                    required
+                    maxlength="60"
+                >
+
+                <label for="privacidad-nueva-lista">
+                    Privacidad
+                </label>
+
+                <select id="privacidad-nueva-lista">
+                    <option value="false">Privada · Solo vos podés verla</option>
+                    <option value="true">Pública · Cualquiera puede verla</option>
+                </select>
+
+                <div class="modal-lista-acciones">
+
+                    <button
+                        type="button"
+                        id="cancelar-crear-lista"
+                        class="boton-cancelar-lista"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        id="confirmar-crear-lista"
+                        class="boton-confirmar-lista"
+                    >
+                        Crear lista
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- FONDO DEL PERFIL -->
+
+    <div id="fondo-perfil" class="fondo-perfil oculto"></div>
+
+
+    <!-- PANEL DE PERFIL -->
+
+    <aside id="panel-perfil" class="panel-perfil">
+
+        <button id="cerrar-perfil" class="cerrar-perfil">
+            <i data-lucide="x"></i>
+        </button>
+
+
+        <div class="perfil-cabecera">
+
+            <div class="avatar">M</div>
+
+            <div>
+                <h2>Mi perfil</h2>
+                <p>Movie Explorer</p>
+            </div>
+
+        </div>
+
+
+        <div class="perfil-opciones">
+
+            <button class="opcion-perfil" id="ver-favoritos">
+                <i data-lucide="heart"></i>
+                <span>Mis favoritos</span>
+            </button>
+
+            <button class="opcion-perfil" id="ver-listas">
+                <i data-lucide="list"></i>
+                <span>Mis listas</span>
+            </button>
+
+            <button class="opcion-perfil" id="crear-lista">
+                <i data-lucide="plus"></i>
+                <span>Crear lista</span>
+            </button>
+
+            <button class="opcion-perfil" id="ver-recientes">
+                <i data-lucide="clock-3"></i>
+                <span>Vistas recientemente</span>
+            </button>
+
+        </div>
+
+
+        <div class="perfil-contenido">
+
+            <h3 id="titulo-perfil-contenido">
+                Mis favoritos
+            </h3>
+
+            <div id="contenido-perfil">
+
+                <p class="perfil-vacio">
+                    Todavía no tenés películas guardadas.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="perfil-sesion">
+
+            <button id="cerrar-sesion" class="opcion-perfil">
+                <i data-lucide="log-out"></i>
+                <span>Cerrar sesión</span>
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
