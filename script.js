@@ -7,7 +7,7 @@ const API_KEY = "3d10c591ca2d888c2733d695a32c5dda";
 const URL_BASE = "https://api.themoviedb.org/3";
 const IMAGEN_BASE = "https://image.tmdb.org/t/p/w500";
 const IMAGEN_GRANDE = "https://image.tmdb.org/t/p/original";
-const API_BACKEND = "http://localhost:3000/api";
+const API_BACKEND = "https://movie-explorer-2-sryz.onrender.com/api";
 
 // ========================================
 // ELEMENTOS DEL HTML
